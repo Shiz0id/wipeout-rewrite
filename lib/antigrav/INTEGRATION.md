@@ -69,6 +69,12 @@ Wrap the engine's existing ray query against its static collision layer.
 Map materials to surface flags (step 5) and pass the material id through in
 `hit->material`.
 
+For a Jolt Physics host this wrapper already exists: `jolt/antigrav_jolt.h`
+and `jolt/antigrav_jolt.cpp` (C++17, Jolt v5.x). Point its layer filters at
+the static layer, give it a surface callback for step 5, and set
+`desc.raycast = ag_jolt_raycast` with `desc.user` pointing at the
+`ag_jolt_raycaster_t`. podracer takes the same callback.
+
 ### B. Use antigrav_mesh
 
 If the engine's raycast is awkward to call (wrong layer filtering, too slow,
